@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- TraceBIM: el complemento que crea la pestaña única «TraceBIM» para Revit 2023, 2024, 2025, 2026 y 2027.
+       Contiene Preparar proyecto y los botones de CAD-REV e ISO-REV, que usan el motor (CadMepRevit.dll). Versiones y API en ..\Revit.props. -->
+  <Import Project="..\Revit.props" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>TraceBIM.Addin</RootNamespace>
+    <AssemblyName>TraceBIM</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF quita este using implícito del SDK; las herramientas lo usan. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\*.png" LogicalName="TraceBIM.Icons.%(Filename)%(Extension)" />
+    <ProjectReference Include="..\CadMepRevit\CadMepRevit.csproj" />
+  </ItemGroup>
+</Project>

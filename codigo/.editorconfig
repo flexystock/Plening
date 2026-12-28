@@ -1,0 +1,34 @@
+# Estilo común del proyecto (10-12-2026, informe de diseño M6).
+# Todo va como «suggestion»: se ve en el editor sin añadir avisos a las compilaciones de los cinco años de Revit.
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,csx}]
+indent_size = 4
+csharp_new_line_before_open_brace = all
+csharp_prefer_braces = when_multiline:suggestion
+csharp_style_namespace_declarations = file_scoped:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+dotnet_sort_system_directives_first = true
+
+# Calidad: avisos suaves para que no vuelva la deuda señalada en el informe de diseño.
+dotnet_diagnostic.IDE0051.severity = suggestion   # miembro privado sin usar (código muerto)
+dotnet_diagnostic.IDE0052.severity = suggestion   # miembro privado que se asigna y no se lee
+dotnet_diagnostic.IDE0059.severity = suggestion   # asignación innecesaria
+dotnet_diagnostic.IDE0060.severity = suggestion   # parámetro sin usar
+dotnet_diagnostic.CA1806.severity = suggestion    # resultado de una llamada que se ignora
+# Un «catch» vacío debe llevar un comentario que diga por qué (regla del proyecto, revisada a mano).
+
+[*.{csproj,props,targets,xml,json}]
+indent_size = 2
+
+[*.ps1]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
